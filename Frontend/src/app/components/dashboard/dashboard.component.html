@@ -1,0 +1,51 @@
+<div class="dashboard-container fade-in">
+  <div class="stats-grid">
+    <div class="stat-card total">
+      <div class="stat-icon">📊</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ totalTasks }}</div>
+        <div class="stat-label">Total Tasks</div>
+      </div>
+    </div>
+    <div class="stat-card completed">
+      <div class="stat-icon">✅</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ completedTasks }}</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+    <div class="stat-card pending">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ pendingTasks }}</div>
+        <div class="stat-label">Pending</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filters">
+      <button class="filter-btn" [class.active]="filter === 'all'" (click)="setFilter('all')">All</button>
+      <button class="filter-btn" [class.active]="filter === 'pending'" (click)="setFilter('pending')">Pending</button>
+      <button class="filter-btn" [class.active]="filter === 'completed'" (click)="setFilter('completed')">Completed</button>
+    </div>
+  </div>
+
+  <div class="task-grid" *ngIf="filteredTasks.length > 0; else emptyState">
+    <app-task-card 
+      *ngFor="let task of filteredTasks" 
+      [task]="task"
+      (toggleStatus)="onToggleTask($event)"
+      (edit)="onEditTask($event)"
+      (delete)="onDeleteTask($event)">
+    </app-task-card>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="glass empty-state fade-in">
+      <div class="empty-icon">📂</div>
+      <h3>No tasks found</h3>
+      <p>Start by creating a new task to organize your day.</p>
+    </div>
+  </ng-template>
+</div>

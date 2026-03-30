@@ -1,0 +1,31 @@
+<div class="task-card" [class.completed]="task.isCompleted" [class.fade-in]="true">
+  <div class="card-header">
+    <div class="title-group">
+      <h3 class="task-title">{{ task.title }}</h3>
+      <div class="due-info">
+        <span class="icon">📅</span>
+        <span>{{ task.dueDate | date:'MMMM d, y' }}</span>
+      </div>
+    </div>
+    <div class="status-indicator">
+      <span *ngIf="task.isCompleted" class="badge badge-success">
+        <span class="dot"></span> Done
+      </span>
+      <span *ngIf="!task.isCompleted" class="badge badge-pending">
+        <span class="dot pulse"></span> Pending
+      </span>
+    </div>
+  </div>
+
+  <p class="task-desc">{{ task.description }}</p>
+
+  <div class="card-footer">
+    <div class="card-actions">
+      <button class="action-btn toggle" (click)="onToggleStatus()" [title]="task.isCompleted ? 'Mark Pending' : 'Mark Completed'">
+        {{ task.isCompleted ? '↩️' : '✅' }}
+      </button>
+      <button class="action-btn edit" (click)="onEdit()" title="Edit Task">✏️</button>
+      <button class="action-btn delete" (click)="onDelete()" title="Delete Task">🗑️</button>
+    </div>
+  </div>
+</div>
